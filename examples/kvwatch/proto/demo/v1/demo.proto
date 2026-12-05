@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package demo.v1;
+
+option go_package = "github.com/tfishwick/pbnats/examples/kvwatch/gen/demo/v1;demov1";
+
+// Value type of the demo FEEDS bucket, keyed by feed name.
+message Feed {
+  enum Status {
+    STATUS_UNSPECIFIED = 0;
+    STATUS_CONNECTING = 1;
+    STATUS_LIVE = 2;
+    STATUS_STALE = 3;
+  }
+
+  string name = 1;
+  Status status = 2;
+  int32 msgs_per_sec = 3;
+  // Unix milliseconds of the last change.
+  int64 updated_at = 4;
+}
