@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package kvwatch.v1;
+
+option go_package = "github.com/tfishwick/pbnats/examples/kvwatch/gen/kvwatch/v1;kvwatchv1";
+
+// One change to a watched JetStream KV bucket, sent as a Server-Sent Event.
+//
+// Each connection first replays the current value of every matching key as OP_PUT, then sends one
+// OP_LOADED. After that each put or delete arrives as it happens. A reconnect starts over with a
+// fresh replay, so a client rebuilds its state from that replay rather than patching the old one.
+message WatchEvent {
+  enum Op {
+    OP_UNSPECIFIED = 0;
+    OP_PUT = 1;
+    // The key was deleted or purged.
+    OP_DELETE = 2;
+    // The initial replay is complete (key and value unset).
+    OP_LOADED = 3;
+  }
+
+  Op op = 1;
+  string key = 2;
+  // KV revision of this change; 0 for OP_LOADED.
+  uint64 revision = 3;
+  // Protobuf binary of the bucket's value type; set only for OP_PUT. The client decodes it with
+  // the schema it watches, so this envelope works for any value type.
+  bytes value = 4;
+}

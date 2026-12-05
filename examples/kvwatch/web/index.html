@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>KV watch</title>
+		<link rel="icon" href="data:," />
+		<style>
+			body { font: 14px system-ui, sans-serif; margin: 2rem; }
+			h1 span { font-size: 0.6em; padding: 2px 8px; border-radius: 8px; vertical-align: middle; }
+			.on { background: #d1fadf; } .off { background: #fde2e1; }
+			table { border-collapse: collapse; min-width: 480px; }
+			th, td { text-align: left; padding: 4px 12px; border-bottom: 1px solid #eee; }
+			td:nth-child(3) { text-align: right; font-variant-numeric: tabular-nums; }
+			.stale { color: #b54708; } .connecting { color: #6941c6; }
+		</style>
+	</head>
+	<body>
+		<div id="root"></div>
+		<script type="module" src="/src/main.tsx"></script>
+	</body>
+</html>

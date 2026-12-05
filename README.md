@@ -21,6 +21,11 @@ go get github.com/tfishwick/pbnats
 
 Wire format defaults to protobuf; JSON is available via `WireFormatJSON`.
 
+## Examples
+
+- [`examples/kvwatch`](examples/kvwatch) — stream a KV bucket to a web page over SSE, with a reusable
+  Go handler, proto envelope, and TypeScript/React client.
+
 ## License
 
 MIT
